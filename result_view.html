@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <title>人脸识别实验结果展示</title>
+  <style>
+    body { font-family: 'Microsoft YaHei', Arial, sans-serif; background: #f7f7f7; margin: 0; }
+    .container { max-width: 900px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #ccc; padding: 32px; }
+    h1 { text-align: center; margin-bottom: 16px; }
+    .section { margin-bottom: 32px; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: center; }
+    th { background: #f0f0f0; }
+    .img-row { display: flex; gap: 32px; justify-content: center; margin: 24px 0; }
+    .img-col { flex: 1; text-align: center; }
+    .img-col img { max-width: 90%; border-radius: 6px; box-shadow: 0 1px 6px #bbb; }
+    .method-table td { font-weight: bold; }
+    .highlight { color: #1976d2; font-weight: bold; }
+    .footer { text-align: center; color: #888; margin-top: 40px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>人脸识别实验结果展示</h1>
+    <div class="section">
+      <h2>1. 三数据集基线准确率</h2>
+      <table>
+        <tr><th>数据集</th><th>PCA+SVM (无预处理)</th></tr>
+        <tr><td>AR</td><td class="highlight">98.40%</td></tr>
+        <tr><td>Feret</td><td class="highlight">66.85%</td></tr>
+        <tr><td>Video</td><td class="highlight">98.33%</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>2. 预处理方法对比（Feret数据集）</h2>
+      <table class="method-table">
+        <tr><th>方法</th><th>准确率</th><th>提升</th></tr>
+        <tr><td>无预处理(基线)</td><td>66.85%</td><td>-</td></tr>
+        <tr><td class="highlight">直方图均衡化</td><td class="highlight">70.92%</td><td class="highlight">+4.08%</td></tr>
+        <tr><td>CLAHE</td><td>66.30%</td><td>-0.55%</td></tr>
+        <tr><td>Gamma校正</td><td>61.41%</td><td>-5.44%</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>3. 混淆矩阵可视化</h2>
+      <div class="img-row">
+        <div class="img-col">
+          <div>AR数据集</div>
+          <img src="results/ar/2_混淆矩阵_PCA_SVM.png" alt="AR混淆矩阵">
+        </div>
+        <div class="img-col">
+          <div>Feret数据集</div>
+          <img src="results/feret/2_混淆矩阵_PCA_SVM.png" alt="Feret混淆矩阵">
+        </div>
+        <div class="img-col">
+          <div>Video数据集</div>
+          <img src="results/video/2_混淆矩阵_PCA_SVM.png" alt="Video混淆矩阵">
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>4. 预处理效果对比示例</h2>
+      <div class="img-row">
+        <div class="img-col">
+          <div>原始图像</div>
+          <img src="results/ar/1_预处理方法对比.png" alt="预处理方法对比">
+        </div>
+        <div class="img-col">
+          <div>提升对比</div>
+          <img src="results/feret/4_任务2_预处理提升对比.png" alt="提升对比">
+        </div>
+      </div>
+    </div>
+    <div class="footer">© 2025 人脸识别实验 | 前端结果展示页面</div>
+  </div>
+</body>
+</html>
